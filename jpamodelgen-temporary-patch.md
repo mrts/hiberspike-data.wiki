@@ -25,7 +25,9 @@ git apply jpamodelgen.patch
 ```
 Compile and publish jpamodelgen to the local Maven cache:
 ```sh
-./gradlew :hibernate-jpamodelgen:publishToMavenLocal
+./gradlew \
+  :hibernate-core:publishToMavenLocal \
+  :hibernate-jpamodelgen:publishToMavenLocal
 ```
 Use the following value for `hibernate.jpamodelgen.version` in `examples/multi-em-ear/pom.xml`:
 ```
