@@ -1,1 +1,2 @@
 - [jpamodelgen error report](jpamodelgen-error-report)
+- [jpamodelgen temporary patch](jpamodelgen-temporary-patch)
