@@ -193,3 +193,4 @@ But using `TYPE_USE` is non-standard and CDI containers are not required to supp
 
 > A qualifier type is a Java annotation defined as `@Retention(RUNTIME)`. Typically a qualifier type is defined as `@Target({METHOD, FIELD, PARAMETER, TYPE})`.
 
+So it is needed to add logic to copy CDI qualifier annotations from the resource accessor method to the injection point.
