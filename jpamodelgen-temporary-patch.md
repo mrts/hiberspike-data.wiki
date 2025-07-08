@@ -29,7 +29,7 @@ Compile and publish jpamodelgen to the local Maven cache:
   :hibernate-core:publishToMavenLocal \
   :hibernate-jpamodelgen:publishToMavenLocal
 ```
-Use the following value (e.g. `6.6.21-SNAPSHOT`) for `hibernate.jpamodelgen.version` in `examples/multi-em-ear/pom.xml`:
+Use the version from `gradle/version.properties` (e.g. `6.6.21-SNAPSHOT`) for `hibernate.jpamodelgen.version` in `examples/multi-em-ear/pom.xml`:
 ```
 cat gradle/version.properties | cut -d= -f2
 ```
