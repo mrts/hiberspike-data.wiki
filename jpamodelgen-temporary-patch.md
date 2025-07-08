@@ -17,6 +17,8 @@ index 2d201cadbb..26ed0b458e 100644
  
         boolean isUsingStatelessSession() {
 EOF
-# Use the following value for hibernate.jpamodelgen.version in examples/multi-em-ear/pom.xml:
+```
+Use the following value for `hibernate.jpamodelgen.version` in `examples/multi-em-ear/pom.xml`:
+```
 cat gradle/version.properties | cut -d= -f2
 ```
