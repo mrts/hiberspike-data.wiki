@@ -21,7 +21,7 @@ index 2d201cadbb..26ed0b458e 100644
  
         boolean isUsingStatelessSession() {
 EOF
-git apply
+git apply jpamodelgen.patch
 ```
 Compile and publish jpamodelgen to the local Maven cache:
 ```sh
