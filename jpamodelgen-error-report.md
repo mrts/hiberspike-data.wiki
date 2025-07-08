@@ -164,3 +164,20 @@ where `ENTITY_MANAGER` is
 ```java
     public static final String ENTITY_MANAGER = "jakarta.persistence.EntityManager";
 ```
+
+The simple fix is as follows:
+```diff
+--- a/hibernate-orm/tooling/metamodel-generator/src/main/java/org/hibernate/processor/annotation/AbstractAnnotatedMethod.java   (revision 9bfabbdd84d80761e0a832af05c4159866832df8)
++++ b/hibernate-orm/tooling/metamodel-generator/src/main/java/org/hibernate/processor/annotation/AbstractAnnotatedMethod.java   (date 1751969661756)
+@@ -47,7 +47,7 @@
+    }
+
+    boolean isUsingEntityManager() {
+-       return ENTITY_MANAGER.equals(sessionType);
++       return sessionType.contains(ENTITY_MANAGER);
+    }
+
+    boolean isUsingStatelessSession() {
+```
+
+However, the problem is actually more nuanced.
