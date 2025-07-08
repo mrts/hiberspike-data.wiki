@@ -139,6 +139,7 @@ generated repository code changes as follows:
  	}
 ```
 
+
 This causes the following compile error:
 ```
 [ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.14.0:compile (default-compile) on project module-b-ejb: Compilation failure: Compilation failure: 
@@ -149,3 +150,5 @@ This causes the following compile error:
 [ERROR]   symbol:   method getFactory()
 [ERROR]   location: variable entityManager of type @org.example.moduleb.FooBQualifier jakarta.persistence.EntityManager
 ```
+
+The error happens because the generated code calls `getFactory()` which is a `org.hibernate.Session` method, but the field in the generated code is typed `EntityManager`.
