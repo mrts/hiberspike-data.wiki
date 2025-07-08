@@ -153,7 +153,7 @@ This causes the following compile error:
 
 The error happens because the generated code calls `getFactory()` which is a `org.hibernate.Session` method, but the field in the generated code is typed `EntityManager`.
 
-The problem comes from [this line](https://github.com/hibernate/hibernate-orm/blob/main/tooling/metamodel-generator/src/main/java/org/hibernate/processor/annotation/AbstractAnnotatedMethod.java#L47):
+The problem comes from [this line in `org/hibernate/processor/annotation/AbstractAnnotatedMethod.java`](https://github.com/hibernate/hibernate-orm/blob/main/tooling/metamodel-generator/src/main/java/org/hibernate/processor/annotation/AbstractAnnotatedMethod.java#L47):
 
 ```java
     boolean isUsingEntityManager() {
