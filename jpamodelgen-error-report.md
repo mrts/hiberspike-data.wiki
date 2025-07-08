@@ -180,4 +180,16 @@ The simple fix is as follows:
     boolean isUsingStatelessSession() {
 ```
 
-However, the problem is actually more nuanced.
+However, the problem is actually more nuanced. jpamodelgen generates the qualifier annotations only if the `TYPE_USE` element type is present in the annotation target:
+```java
+@Target({ElementType.TYPE_USE, ElementType.FIELD, ElementType.METHOD, ElementType.PARAMETER})
+@Retention(RetentionPolicy.RUNTIME)
+@Qualifier
+public @interface FooBQualifier {
+}
+```
+
+But using `TYPE_USE` is non-standard and CDI containers are not required to support the `TYPE_USE` qualifier according to the specification:
+
+> A qualifier type is a Java annotation defined as `@Retention(RUNTIME)`. Typically a qualifier type is defined as `@Target({METHOD, FIELD, PARAMETER, TYPE})`.
+
